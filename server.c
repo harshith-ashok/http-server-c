@@ -1,35 +1,35 @@
 #include <netinet/in.h>
-#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/_types/_ssize_t.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <stdbool.h>
 
 int handle_client(int client_socket) {
-  ssize_t n = 0;
-  char buffer[1024];
-  const char *hello = "HTTP/1.0 200 OK\r\n\r\n<h1>Hello, World!</h1>";
-  for (;;) {
+    ssize_t n = 0;
+    char buffer[1024];
+    const char* hello = "HTTP/1.0 200 OK\r\n\r\nHello, World!";
+    for(;;){
 
     memset(buffer, 0, sizeof(buffer));
-    n = read(client_socket, buffer, sizeof(buffer) - 1);
+    n = read(client_socket, buffer, sizeof(buffer)-1);
     if (n < 0) {
-      perror("read(client)");
-      return -1;
+        perror("read(client)");
+        return -1;
     }
     if (n == 0) {
-      printf("connection closed\n");
-      return 0;
+        printf("connection closed\n");
+        return 0;
     }
     printf("\n---\n");
-    printf("REQUEST:\n%s", buffer);
+    printf("REQUEST:\n%s",buffer);
     (void)write(client_socket, hello, strlen(hello));
     close(client_socket);
-  }
-  printf("\n---\n");
+    }
+    printf("\n---\n");
 
-  return 0;
+    return 0;
 }
 
 int main(void) {
@@ -49,8 +49,7 @@ int main(void) {
   }
   printf("socket created\n");
 
-  (void)setsockopt(tcp_socket, SOL_SOCKET, SO_REUSEADDR, &enabled,
-                   sizeof(enabled));
+  (void)setsockopt(tcp_socket, SOL_SOCKET, SO_REUSEADDR, &enabled, sizeof(enabled));
 
   /* Binding Socket */
   memset(&bind_addr, 0, sizeof(bind_addr));
