@@ -36,7 +36,7 @@ int main(void) {
   /* Declaration */
   int enabled = true;
   int rc = 0;
-  int PORT = 6969;
+  int PORT = 4500;
   struct sockaddr_in bind_addr;
   int tcp_socket = socket(AF_INET,     /* IPv4 */
                           SOCK_STREAM, /* TCP */
